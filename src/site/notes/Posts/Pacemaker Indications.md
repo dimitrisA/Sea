@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/posts/pacemaker-indications/"}
+{"dg-publish":true,"permalink":"/posts/pacemaker-indications/","dg-note-properties":{"modified":"2025-09-07T10:47:44+03:00"}}
 ---
 
 ### **General Principles**
