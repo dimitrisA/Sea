@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/posts/h-fp-ef/","dg-note-properties":{"modified":"2026-12-05T12:19:21+02:00"}}
+{"dg-publish":true,"permalink":"/posts/h-fp-ef/","dg-note-properties":{"modified":"2026-12-05T16:02:40+02:00"}}
 ---
 
 **Definition**
