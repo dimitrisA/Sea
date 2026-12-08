@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/statistics/longitudinal-data-analysis/","dg-note-properties":{"modified":"2026-12-08T15:26:43+02:00"}}
+{"dg-publish":true,"permalink":"/statistics/longitudinal-data-analysis/","dg-note-properties":{"modified":"2026-12-08T15:31:24+02:00"}}
 ---
 
 # Approaches to Longitudinal Data Analysis in RCTs
@@ -37,6 +37,7 @@ The corresponding population means are:
 | Baseline    | $\beta_0$         | $\beta_0+\beta_1$                 |
 | Follow-up 1 | $\beta_0+\beta_2$ | $\beta_0+\beta_1+\beta_2+\beta_4$ |
 | Follow-up 2 | $\beta_0+\beta_3$ | $\beta_0+\beta_1+\beta_3+\beta_5$ |
+
 The defining characteristic of unconstrained LDA is that it allows different baseline population means between treatment groups.
 
 ```
@@ -62,6 +63,7 @@ Compared with unconstrained LDA, the baseline treatment effect is constrained to
 | Baseline    | $\beta_0$         | $\beta_0$                 |
 | Follow-up 1 | $\beta_0+\beta_2$ | $\beta_0+\beta_2+\beta_4$ |
 | Follow-up 2 | $\beta_0+\beta_3$ | $\beta_0+\beta_3+\beta_5$ |
+
 Because the baseline population means are equal, the difference in change from baseline coincides with the between-group difference at follow-up. The treatment-by-time coefficients therefore directly represent the treatment effects at the respective follow-up visits.
 
 ```
@@ -123,7 +125,9 @@ The baseline-by-time interaction allows the relationship between baseline and su
 
 The fundamental statistical distinction between ANCOVA and cLDA lies in the distribution being modelled. 
 * ANCOVA models the conditional distribution of post-baseline outcomes given the baseline measurement:  $f(Y_1,Y_2\mid Y_0,G)$
-* In contrast, cLDA models the joint distribution of baseline and post-baseline measurements: $f(Y_0,Y_1,Y_2\mid G)$ which can be factorized $f(Y_0,Y_1,Y_2\mid G) = f(Y_0\mid G) f(Y_1,Y_2\mid Y_0,G)$. Under the standard Gaussian cLDA model, with a common baseline mean and covariance structure across treatment groups: $f(Y_0\mid G)=f(Y_0)$. With **complete data** and compatible model specifications, the joint likelihood can be parameterised so that the **treatment effect estimates from cLDA and ANCOVA coincide**. However, this equivalence does not necessarily extend to standard errors, degrees of freedom or analyses involving missing observations. ANCOVA adjusts for baseline explicitly through a regression coefficient, whereas cLDA adjusts for baseline implicitly through the joint covariance structure.
+* In contrast, cLDA models the joint distribution of baseline and post-baseline measurements: $f(Y_0,Y_1,Y_2\mid G)$ which can be factorized $f(Y_0,Y_1,Y_2\mid G) = f(Y_0\mid G) f(Y_1,Y_2\mid Y_0,G)$. Under the standard Gaussian cLDA model, with a common baseline mean and covariance structure across treatment groups: $f(Y_0\mid G)=f(Y_0)$. 
+
+With complete data and compatible mean and covariance specifications, cLDA and ANCOVA yield identical treatment effect estimates and are asymptotically equivalent in terms of statistical efficiency. Nevertheless, finite-sample standard errors, confidence intervals and degrees of freedom may differ depending on covariance estimation and the inferential procedures employed, such as the Satterthwaite or Kenward–Roger methods. These differences arise because ANCOVA estimates baseline adjustment explicitly through regression coefficients, whereas cLDA estimates it implicitly through the joint covariance structure. In the presence of missing baseline measurements, the equivalence between the two approaches generally no longer holds.
 
 
 ## References 
